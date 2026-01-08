@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan - Clinic Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-mini">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <span class="clinic-name">Clinic</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="menu-list">
+                    <li>
+                        <a href="beranda.html" class="menu-item">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pasien.html" class="menu-item">
+                            <i class="fas fa-users"></i>
+                            <span>Pasien</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="antrian.html" class="menu-item">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Antrian</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pemeriksaan.html" class="menu-item">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>Pemeriksaan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="rekam_medis.html" class="menu-item">
+                            <i class="fas fa-notes-medical"></i>
+                            <span>Rekam Medis</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="dokter.html" class="menu-item">
+                            <i class="fas fa-user-md"></i>
+                            <span>Dokter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="janji_temu.html" class="menu-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Appointment</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="resep.html" class="menu-item">
+                            <i class="fas fa-file-prescription"></i>
+                            <span>Resep</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="obat.html" class="menu-item">
+                            <i class="fas fa-pills"></i>
+                            <span>Obat</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="laporan.html" class="menu-item active">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Laporan</span>
+                        </a>
+                    </li>
+                    <li class="menu-item-users" style="display: none;">
+                        <a href="pengguna.html" class="menu-item">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Manajemen User</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Laporan & Statistik</h1>
+                </div>
+
+                <div class="navbar-right">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search...">
+                    </div>
+
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="user-menu">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin User</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="beranda.html">Home</a>
+                    <span>/</span>
+                    <a href="laporan.html">Laporan</a>
+                </div>
+
+                <!-- Report Options Grid -->
+                <section class="metrics-section" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                    <div class="metric-card" style="display: block;">
+                        <h3 style="margin-bottom: 15px; font-size: 1.1rem; color: #333;">Laporan Kunjungan</h3>
+                        <p style="color: #666; margin-bottom: 20px;">Laporan detail kunjungan pasien per periode.</p>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary" style="flex: 1;"><i class="fas fa-download"></i>
+                                PDF</button>
+                            <button class="btn btn-primary" style="flex: 1; background: #27AE60;"><i
+                                    class="fas fa-file-excel"></i> Excel</button>
+                        </div>
+                    </div>
+
+                    <div class="metric-card" style="display: block;">
+                        <h3 style="margin-bottom: 15px; font-size: 1.1rem; color: #333;">Laporan Keuangan</h3>
+                        <p style="color: #666; margin-bottom: 20px;">Ringkasan pendapatan dari konsultasi dan obat.</p>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary" style="flex: 1;"><i class="fas fa-download"></i>
+                                PDF</button>
+                            <button class="btn btn-primary" style="flex: 1; background: #27AE60;"><i
+                                    class="fas fa-file-excel"></i> Excel</button>
+                        </div>
+                    </div>
+
+                    <div class="metric-card" style="display: block;">
+                        <h3 style="margin-bottom: 15px; font-size: 1.1rem; color: #333;">Laporan Inventaris</h3>
+                        <p style="color: #666; margin-bottom: 20px;">Status stok obat dan penggunaan barang.</p>
+                        <div style="display: flex; gap: 10px;">
+                            <button class="btn btn-primary" style="flex: 1;"><i class="fas fa-download"></i>
+                                PDF</button>
+                            <button class="btn btn-primary" style="flex: 1; background: #27AE60;"><i
+                                    class="fas fa-file-excel"></i> Excel</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Charts Section Reuse -->
+                <section class="charts-section" style="margin-top: 30px;">
+                    <div class="chart-card">
+                        <h3>Tren Kunjungan Bulanan</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-line"></i>
+                            <p>Line Chart Placeholder</p>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Demografi Pasien</h3>
+                        <div class="chart-placeholder">
+                            <i class="fas fa-chart-pie"></i>
+                            <p>Pie Chart Placeholder</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/common.js"></script>
+</body>
+
+</html>

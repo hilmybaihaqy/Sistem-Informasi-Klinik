@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Dokter - Clinic Management System</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/dashboard.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-mini">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <span class="clinic-name">Clinic</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="menu-list">
+                    <li>
+                        <a href="beranda.html" class="menu-item">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pasien.html" class="menu-item">
+                            <i class="fas fa-users"></i>
+                            <span>Pasien</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="antrian.html" class="menu-item">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Antrian</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pemeriksaan.html" class="menu-item">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>Pemeriksaan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="rekam_medis.html" class="menu-item">
+                            <i class="fas fa-notes-medical"></i>
+                            <span>Rekam Medis</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="dokter.html" class="menu-item active">
+                            <i class="fas fa-user-md"></i>
+                            <span>Dokter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="janji_temu.html" class="menu-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Appointment</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="resep.html" class="menu-item">
+                            <i class="fas fa-file-prescription"></i>
+                            <span>Resep</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="obat.html" class="menu-item">
+                            <i class="fas fa-pills"></i>
+                            <span>Obat</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="laporan.html" class="menu-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Laporan</span>
+                        </a>
+                    </li>
+                    <li class="menu-item-users" style="display: none;">
+                        <a href="pengguna.html" class="menu-item">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Manajemen User</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Data Dokter</h1>
+                </div>
+
+                <div class="navbar-right">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Cari Dokter...">
+                    </div>
+
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="user-menu">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin User</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="beranda.html">Home</a>
+                    <span>/</span>
+                    <a href="dokter.html">Dokter</a>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="action-bar"
+                    style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div class="filter-group">
+                        <select class="form-control" style="padding: 8px; border-radius: 4px; border: 1px solid #ddd;">
+                            <option value="">Semua Spesialis</option>
+                            <option value="umum">Umum</option>
+                            <option value="gigi">Gigi</option>
+                            <option value="anak">Anak</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAddModal('addDoctorModal')">
+                        <i class="fas fa-plus"></i> Tambah Dokter
+                    </button>
+                </div>
+
+                <!-- Doctors Grid -->
+                <!-- Using a grid layout here for variety, or table if preferred. Let's stick to table for consistency but maybe add avatar -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Daftar Dokter</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nama Dokter</th>
+                                    <th>Spesialisasi</th>
+                                    <th>No. Telepon</th>
+                                    <th>Jadwal Praktik</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="doctorsTableBody">
+                                <!-- Data loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Doctor Modal -->
+    <div id="addDoctorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tambah Dokter Baru</h2>
+                <button class="close-modal" onclick="closeModal('addDoctorModal')">&times;</button>
+            </div>
+            <form id="addDoctorForm" onsubmit="handleFormSubmit(event, 'dokter')">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="firstName">Nama Depan</label>
+                        <input type="text" id="firstName" name="firstName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="lastName">Nama Belakang</label>
+                        <input type="text" id="lastName" name="lastName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="gender">Jenis Kelamin</label>
+                        <select id="gender" name="gender" class="form-control" required>
+                            <option value="">Pilih...</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="specialization">Spesialisasi</label>
+                        <select id="specialization" name="specialization" class="form-control" required>
+                            <option value="">Pilih Spesialisasi...</option>
+                            <option value="Umum">Umum</option>
+                            <option value="Gigi">Gigi</option>
+                            <option value="Anak">Anak</option>
+                            <option value="Penyakit Dalam">Penyakit Dalam</option>
+                            <option value="Kandungan">Kandungan</option>
+                            <option value="Jantung">Jantung</option>
+                            <option value="Bedah">Bedah</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="phoneNumber">No. Telepon</label>
+                        <input type="tel" id="phoneNumber" name="phoneNumber" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">Email</label>
+                        <input type="email" id="email" name="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="schedule">Jadwal Praktik</label>
+                        <input type="text" id="schedule" name="schedule" class="form-control"
+                            placeholder="Contoh: Senin-Jumat, 09:00 - 15:00" required>
+                    </div>
+                    <hr style="margin: 20px 0;">
+                    <h4 style="margin-bottom: 15px; color: var(--primary-color);">
+                        <i class="fas fa-user-lock"></i> Akun Login Dokter
+                    </h4>
+                    <div class="form-group">
+                        <label class="form-label" for="username">Username</label>
+                        <input type="text" id="username" name="username" class="form-control"
+                            placeholder="Contoh: dr.nama" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="password">Password</label>
+                        <input type="password" id="password" name="password" class="form-control"
+                            placeholder="Password untuk login" required>
+                    </div>
+                    <!-- Hidden fields or defaults -->
+                    <input type="hidden" name="isActive" value="true">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('addDoctorModal')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/common.js?v=7"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            checkAuth();
+            loadDoctors();
+        });
+
+        async function loadDoctors() {
+            try {
+                const doctors = await fetchAPI('/dokter');
+                const tbody = document.getElementById('doctorsTableBody');
+
+                if (doctors.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Belum ada data dokter</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = doctors.map(d => `
+                    <tr>
+                        <td>${d.id}</td>
+                        <td>Dr. ${d.firstName} ${d.lastName}</td>
+                        <td>${d.specialization || '-'}</td>
+                        <td>${d.phoneNumber || '-'}</td>
+                        <td>${d.schedule || '-'}</td>
+                        <td>
+                            <button class="btn-action" onclick="deleteDoctor(${d.id})" title="Delete" style="color: var(--error-color);">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                console.error('Failed to load doctors', e);
+            }
+        }
+
+        async function deleteDoctor(id) {
+            if (!confirm('Hapus dokter ini? Akun login dokter juga akan dihapus.')) return;
+            try {
+                await fetchAPI(`/dokter/${id}`, { method: 'DELETE' });
+                showAlert('Dokter berhasil dihapus', 'success');
+                loadDoctors();
+            } catch (e) {
+                console.error('Failed to delete doctor', e);
+                showAlert('Gagal menghapus dokter', 'error');
+            }
+        }
+
+        // Custom form handler for doctors (includes username/password)
+        document.getElementById('addDoctorForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const form = e.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            try {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+                submitBtn.disabled = true;
+
+                const data = {
+                    firstName: form.firstName.value,
+                    lastName: form.lastName.value,
+                    specialization: form.specialization.value,
+                    phoneNumber: form.phoneNumber.value,
+                    schedule: form.schedule.value,
+                    username: form.username.value,
+                    password: form.password.value
+                };
+
+                const response = await fetchAPI('/dokter', {
+                    method: 'POST',
+                    body: JSON.stringify(data)
+                });
+
+                showAlert(`Dokter berhasil ditambah! Username: ${response.username}`, 'success');
+                closeModal('addDoctorModal');
+                form.reset();
+                loadDoctors();
+
+            } catch (e) {
+                console.error('Failed to add doctor', e);
+                showAlert('Gagal menambah dokter: ' + e.message, 'error');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+
+</html>

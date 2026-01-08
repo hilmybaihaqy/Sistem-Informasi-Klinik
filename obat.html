@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Obat - Clinic Management System</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/dashboard.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-mini">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <span class="clinic-name">Clinic</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="menu-list">
+                    <li>
+                        <a href="beranda.html" class="menu-item">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pasien.html" class="menu-item">
+                            <i class="fas fa-users"></i>
+                            <span>Pasien</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="antrian.html" class="menu-item">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Antrian</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pemeriksaan.html" class="menu-item">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>Pemeriksaan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="rekam_medis.html" class="menu-item">
+                            <i class="fas fa-notes-medical"></i>
+                            <span>Rekam Medis</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="dokter.html" class="menu-item">
+                            <i class="fas fa-user-md"></i>
+                            <span>Dokter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="janji_temu.html" class="menu-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Appointment</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="resep.html" class="menu-item">
+                            <i class="fas fa-file-prescription"></i>
+                            <span>Resep</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="obat.html" class="menu-item active">
+                            <i class="fas fa-pills"></i>
+                            <span>Obat</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="laporan.html" class="menu-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Laporan</span>
+                        </a>
+                    </li>
+                    <li class="menu-item-users" style="display: none;">
+                        <a href="pengguna.html" class="menu-item">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Manajemen User</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Stok Obat</h1>
+                </div>
+
+                <div class="navbar-right">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Cari Obat...">
+                    </div>
+
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="user-menu">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin User</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="beranda.html">Home</a>
+                    <span>/</span>
+                    <a href="obat.html">Obat</a>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="action-bar"
+                    style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div class="filter-group">
+                        <select class="form-control" style="padding: 8px; border-radius: 4px; border: 1px solid #ddd;">
+                            <option value="">Semua Kategori</option>
+                            <option value="tablet">Tablet</option>
+                            <option value="syrup">Sirup</option>
+                            <option value="injection">Injeksi</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAddModal('addMedicineModal')">
+                        <i class="fas fa-plus"></i> Tambah Obat
+                    </button>
+                </div>
+
+                <!-- Medicines Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Daftar Obat</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID Obat</th>
+                                    <th>Nama Obat</th>
+                                    <th>Kategori</th>
+                                    <th>Stok</th>
+                                    <th>Harga</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>MED001</td>
+                                    <td>Paracetamol 500mg</td>
+                                    <td>Tablet</td>
+                                    <td>500</td>
+                                    <td>Rp 5.000</td>
+                                    <td><span class="badge badge-success">Tersedia</span></td>
+                                    <td>
+                                        <button class="btn-action" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-action" title="Delete" style="color: var(--error-color);">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>MED002</td>
+                                    <td>Amoxicillin 500mg</td>
+                                    <td>Tablet</td>
+                                    <td>50</td>
+                                    <td>Rp 10.000</td>
+                                    <td><span class="badge badge-warning">Hampir Habis</span></td>
+                                    <td>
+                                        <button class="btn-action" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-action" title="Restock" style="color: var(--success-color);">
+                                            <i class="fas fa-shopping-cart"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Medicine Modal -->
+    <div id="addMedicineModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tambah Obat Baru</h2>
+                <button class="close-modal" onclick="closeModal('addMedicineModal')">&times;</button>
+            </div>
+            <form id="addMedicineForm" onsubmit="handleFormSubmit(event, 'obat')">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="name">Nama Obat</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="category">Kategori</label>
+                        <select id="category" name="category" class="form-control" required>
+                            <option value="">Pilih Kategori...</option>
+                            <option value="Tablet">Tablet</option>
+                            <option value="Sirup">Sirup</option>
+                            <option value="Kapsul">Kapsul</option>
+                            <option value="Injeksi">Injeksi</option>
+                            <option value="Salep">Salep</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="stock">Stok Awal</label>
+                        <input type="number" id="stock" name="stock" class="form-control" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="price">Harga Satuan (Rp)</label>
+                        <input type="number" id="price" name="price" class="form-control" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="expiryDate">Tanggal Kadaluarsa</label>
+                        <input type="date" id="expiryDate" name="expiryDate" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('addMedicineModal')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/common.js?v=2"></script>
+</body>
+
+</html>

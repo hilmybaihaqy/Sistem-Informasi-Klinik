@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resep Obat - Clinic Management System</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/dashboard.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-mini">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <span class="clinic-name">Clinic</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="menu-list">
+                    <li>
+                        <a href="beranda.html" class="menu-item">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pasien.html" class="menu-item">
+                            <i class="fas fa-users"></i>
+                            <span>Pasien</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="antrian.html" class="menu-item">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Antrian</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pemeriksaan.html" class="menu-item">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>Pemeriksaan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="rekam_medis.html" class="menu-item">
+                            <i class="fas fa-notes-medical"></i>
+                            <span>Rekam Medis</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="dokter.html" class="menu-item">
+                            <i class="fas fa-user-md"></i>
+                            <span>Dokter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="janji_temu.html" class="menu-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Appointment</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="resep.html" class="menu-item active">
+                            <i class="fas fa-file-prescription"></i>
+                            <span>Resep</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="obat.html" class="menu-item">
+                            <i class="fas fa-pills"></i>
+                            <span>Obat</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="laporan.html" class="menu-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Laporan</span>
+                        </a>
+                    </li>
+                    <li class="menu-item-users" style="display: none;">
+                        <a href="pengguna.html" class="menu-item">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Manajemen User</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Resep Obat</h1>
+                </div>
+
+                <div class="navbar-right">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Cari Resep...">
+                    </div>
+
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="user-menu">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin User</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="beranda.html">Home</a>
+                    <span>/</span>
+                    <a href="resep.html">Resep</a>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="action-bar"
+                    style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div class="filter-group">
+                        <!-- Add filters if needed -->
+                    </div>
+                    <button class="btn btn-primary" onclick="openPrescriptionModal()">
+                        <i class="fas fa-plus"></i> Buat Resep Baru
+                    </button>
+                </div>
+
+                <!-- Prescriptions Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Daftar Resep</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID Resep</th>
+                                    <th>Pasien</th>
+                                    <th>Dokter</th>
+                                    <th>Tanggal</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>RX001</td>
+                                    <td>Budi Santoso</td>
+                                    <td>Dr. Andi Wijaya</td>
+                                    <td>2023-10-26</td>
+                                    <td><span class="badge badge-success">Selesai</span></td>
+                                    <td>
+                                        <button class="btn-action" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action" title="Print">
+                                            <i class="fas fa-print"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>RX002</td>
+                                    <td>Siti Nurhaliza</td>
+                                    <td>Dr. Ratna Kumala</td>
+                                    <td>2023-10-26</td>
+                                    <td><span class="badge badge-warning">Menunggu</span></td>
+                                    <td>
+                                        <button class="btn-action" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action" title="Process" style="color: var(--primary-color);">
+                                            <i class="fas fa-check-circle"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Prescription Modal -->
+    <div id="addPrescriptionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Buat Resep Baru</h2>
+                <button class="close-modal" onclick="closeModal('addPrescriptionModal')">&times;</button>
+            </div>
+            <form id="addPrescriptionForm" onsubmit="handlePrescriptionSubmit(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="appointmentId">Appointment</label>
+                        <select id="appointmentId" name="appointmentId" class="form-control" required>
+                            <option value="">Pilih Appointment...</option>
+                            <!-- Populated via JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="medicineIds">Obat (Tekan Ctrl/Cmd untuk pilih banyak)</label>
+                        <select id="medicineIds" name="medicineIds" class="form-control" multiple required
+                            style="height: 100px;">
+                            <!-- Populated via JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="notes">Catatan Dosis</label>
+                        <textarea id="notes" name="notes" class="form-control" rows="3" required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('addPrescriptionModal')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/common.js?v=2"></script>
+    <script>
+        async function openPrescriptionModal() {
+            resetModalForm('addPrescriptionModal');
+            openModal('addPrescriptionModal');
+
+            // Load Appointments (Ideally filter by those needing prescriptions)
+            try {
+                const appointments = await fetchAPI('/janji-temu');
+                const select = document.getElementById('appointmentId');
+                select.innerHTML = '<option value="">Pilih Appointment...</option>' +
+                    appointments.map(a => {
+                        const patientName = a.patient ? a.patient.firstName : 'Unknown';
+                        return `<option value="${a.id}">APT${a.id} - ${patientName}</option>`;
+                    }).join('');
+            } catch (e) { console.error(e); }
+
+            // Load Medicines
+            try {
+                const medicines = await fetchAPI('/obat');
+                const select = document.getElementById('medicineIds');
+                select.innerHTML = medicines.map(m => `<option value="${m.id}">${m.name} (${m.stock} unit)</option>`).join('');
+            } catch (e) { console.error(e); }
+        }
+
+        async function handlePrescriptionSubmit(event) {
+            event.preventDefault();
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            try {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+                submitBtn.disabled = true;
+
+                // Check for ID
+                const form = document.querySelector('#addPrescriptionForm');
+                const idInput = form.querySelector('input[name="id"]');
+                const id = idInput ? idInput.value : null;
+
+                const appointmentId = document.getElementById('appointmentId').value;
+                const medicineSelect = document.getElementById('medicineIds');
+                const selectedMedicines = Array.from(medicineSelect.selectedOptions).map(opt => ({ id: opt.value }));
+                const notes = document.getElementById('notes').value;
+
+                const payload = {
+                    appointment: { id: appointmentId },
+                    medicines: selectedMedicines,
+                    notes: notes,
+                    status: 'Dispensed'
+                };
+
+                // Add ID if editing
+                if (id) payload.id = id;
+
+                const method = id ? 'PUT' : 'POST';
+                const endpoint = id ? `/resep/${id}` : '/resep';
+
+                await fetchAPI(endpoint, {
+                    method: method,
+                    body: JSON.stringify(payload)
+                });
+
+                showAlert(`Resep berhasil ${id ? 'diperbarui' : 'dibuat'}!`, 'success');
+                closeModal('addPrescriptionModal');
+                loadPageData();
+            } catch (error) {
+                console.error(error);
+                showAlert('Gagal menyimpan resep', 'error');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

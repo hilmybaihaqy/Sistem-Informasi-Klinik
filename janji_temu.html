@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Appointment - Clinic Management System</title>
+    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/dashboard.css?v=2">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-mini">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <span class="clinic-name">Clinic</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="menu-list">
+                    <li>
+                        <a href="beranda.html" class="menu-item">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pasien.html" class="menu-item">
+                            <i class="fas fa-users"></i>
+                            <span>Pasien</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="antrian.html" class="menu-item">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Antrian</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pemeriksaan.html" class="menu-item">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>Pemeriksaan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="rekam_medis.html" class="menu-item">
+                            <i class="fas fa-notes-medical"></i>
+                            <span>Rekam Medis</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="dokter.html" class="menu-item">
+                            <i class="fas fa-user-md"></i>
+                            <span>Dokter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="janji_temu.html" class="menu-item active">
+                            <i class="fas fa-calendar"></i>
+                            <span>Appointment</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="resep.html" class="menu-item">
+                            <i class="fas fa-file-prescription"></i>
+                            <span>Resep</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="obat.html" class="menu-item">
+                            <i class="fas fa-pills"></i>
+                            <span>Obat</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="laporan.html" class="menu-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Laporan</span>
+                        </a>
+                    </li>
+                    <li class="menu-item-users" style="display: none;">
+                        <a href="pengguna.html" class="menu-item">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Manajemen User</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Jadwal Appointment</h1>
+                </div>
+
+                <div class="navbar-right">
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Cari Appointment...">
+                    </div>
+
+                    <button class="notification-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </button>
+
+                    <div class="user-menu">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Admin User</span>
+                            <span class="user-role">Administrator</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Breadcrumb -->
+                <div class="breadcrumb">
+                    <a href="beranda.html">Home</a>
+                    <span>/</span>
+                    <a href="janji_temu.html">Appointment</a>
+                </div>
+
+                <!-- Action Bar -->
+                <div class="action-bar"
+                    style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div class="filter-group">
+                        <input type="date" class="form-control"
+                            style="padding: 8px; border-radius: 4px; border: 1px solid #ddd; margin-right: 10px;">
+                        <select class="form-control" style="padding: 8px; border-radius: 4px; border: 1px solid #ddd;">
+                            <option value="">Semua Status</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="pending">Pending</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAppointmentModal()">
+                        <i class="fas fa-plus"></i> Buat Appointment
+                    </button>
+                </div>
+
+                <!-- Appointments Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Daftar Appointment</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Pasien</th>
+                                    <th>Dokter</th>
+                                    <th>Tanggal</th>
+                                    <th>Waktu</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>APT001</td>
+                                    <td>Budi Santoso</td>
+                                    <td>Dr. Andi Wijaya</td>
+                                    <td>2023-10-26</td>
+                                    <td>10:30 AM</td>
+                                    <td><span class="badge badge-success">Confirmed</span></td>
+                                    <td>
+                                        <button class="btn-action" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-action" title="Cancel" style="color: var(--error-color);">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>APT002</td>
+                                    <td>Siti Nurhaliza</td>
+                                    <td>Dr. Ratna Kumala</td>
+                                    <td>2023-10-26</td>
+                                    <td>11:00 AM</td>
+                                    <td><span class="badge badge-success">Confirmed</span></td>
+                                    <td>
+                                        <button class="btn-action" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn-action" title="Cancel" style="color: var(--error-color);">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>APT003</td>
+                                    <td>Hendra Kusuma</td>
+                                    <td>Dr. Budi Santoso</td>
+                                    <td>2023-10-27</td>
+                                    <td>09:00 AM</td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                    <td>
+                                        <button class="btn-action" title="View">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                        <button class="btn-action" title="Approve" style="color: var(--success-color);">
+                                            <i class="fas fa-check"></i>
+                                        </button>
+                                        <button class="btn-action" title="Cancel" style="color: var(--error-color);">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Appointment Modal -->
+    <div id="addAppointmentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Buat Appointment Baru</h2>
+                <button class="close-modal" onclick="closeModal('addAppointmentModal')">&times;</button>
+            </div>
+            <form id="addAppointmentForm" onsubmit="handleAppointmentSubmit(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="patientId">Pasien</label>
+                        <select id="patientId" name="patientId" class="form-control" required>
+                            <option value="">Pilih Pasien...</option>
+                            <!-- Options will be populated via JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="doctorId">Dokter</label>
+                        <select id="doctorId" name="doctorId" class="form-control" required>
+                            <option value="">Pilih Dokter...</option>
+                            <!-- Options will be populated via JS -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="appointmentDate">Tanggal</label>
+                        <input type="date" id="appointmentDate" name="appointmentDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="appointmentTime">Waktu</label>
+                        <input type="time" id="appointmentTime" name="appointmentTime" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="status">Status</label>
+                        <select id="status" name="status" class="form-control" required>
+                            <option value="TERDAFTAR">Terdaftar</option>
+                            <option value="ANTRI">Antri</option>
+                            <option value="DIPERIKSA">Diperiksa</option>
+                            <option value="SELESAI">Selesai</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                        onclick="closeModal('addAppointmentModal')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/common.js?v=2"></script>
+    <script>
+        // Populate selects when opening modal
+        async function openAppointmentModal() {
+            resetModalForm('addAppointmentModal');
+            openModal('addAppointmentModal');
+
+            // Load Patients
+            try {
+                const patients = await fetchAPI('/pasien');
+                const patientSelect = document.getElementById('patientId');
+                patientSelect.innerHTML = '<option value="">Pilih Pasien...</option>' +
+                    patients.map(p => `<option value="${p.id}">${p.firstName} ${p.lastName}</option>`).join('');
+            } catch (e) {
+                console.error("Failed to load patients for select", e);
+            }
+
+            // Load Doctors
+            try {
+                const doctors = await fetchAPI('/dokter');
+                const doctorSelect = document.getElementById('doctorId');
+                doctorSelect.innerHTML = '<option value="">Pilih Dokter...</option>' +
+                    doctors.map(d => `<option value="${d.id}">Dr. ${d.firstName} ${d.lastName}</option>`).join('');
+            } catch (e) {
+                console.error("Failed to load doctors for select", e);
+            }
+        }
+
+        async function handleAppointmentSubmit(event) {
+            event.preventDefault();
+            const submitBtn = event.target.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            try {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+                submitBtn.disabled = true;
+
+                // Check for ID
+                const form = document.querySelector('#addAppointmentForm'); // Explicit selector since event.target might be weird if bubble
+                const idInput = form.querySelector('input[name="id"]');
+                const id = idInput ? idInput.value : null;
+
+                const patientId = document.getElementById('patientId').value;
+                const doctorId = document.getElementById('doctorId').value;
+                const appointmentDate = document.getElementById('appointmentDate').value;
+                const appointmentTime = document.getElementById('appointmentTime').value;
+                const status = document.getElementById('status').value;
+
+                // Construct nested object payload
+                const payload = {
+                    patient: { id: patientId },
+                    doctor: { id: doctorId },
+                    appointmentDate: appointmentDate,
+                    appointmentTime: appointmentTime.length === 5 ? appointmentTime + ":00" : appointmentTime,
+                    status: status
+                };
+
+                // Add ID if editing
+                if (id) payload.id = id;
+
+                const method = id ? 'PUT' : 'POST';
+                const endpoint = id ? `/janji-temu/${id}` : '/janji-temu';
+
+                await fetchAPI(endpoint, {
+                    method: method,
+                    body: JSON.stringify(payload)
+                });
+
+                showAlert(`Appointment berhasil ${id ? 'diperbarui' : 'dibuat'}!`, 'success');
+                closeModal('addAppointmentModal');
+                loadPageData();
+            } catch (error) {
+                console.error(error);
+                showAlert('Gagal membuat appointment', 'error');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

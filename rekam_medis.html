@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekam Medis - Clinic Management System</title>
+    <link rel="stylesheet" href="css/style.css?v=6">
+    <link rel="stylesheet" href="css/dashboard.css?v=6">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .record-detail {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .record-detail h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+        }
+
+        .record-section {
+            margin-bottom: 15px;
+        }
+
+        .record-section label {
+            font-weight: bold;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .record-section p {
+            background: var(--bg-light);
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 0;
+        }
+
+        .patient-info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            background: var(--bg-light);
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .info-item .label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .info-item .value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-mini">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <span class="clinic-name">Clinic</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="menu-list">
+                    <li>
+                        <a href="beranda.html" class="menu-item">
+                            <i class="fas fa-home"></i>
+                            <span>Beranda</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pasien.html" class="menu-item">
+                            <i class="fas fa-users"></i>
+                            <span>Pasien</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="antrian.html" class="menu-item">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Antrian</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pemeriksaan.html" class="menu-item">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>Pemeriksaan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="rekam_medis.html" class="menu-item active">
+                            <i class="fas fa-notes-medical"></i>
+                            <span>Rekam Medis</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="dokter.html" class="menu-item">
+                            <i class="fas fa-user-md"></i>
+                            <span>Dokter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="janji_temu.html" class="menu-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Appointment</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="resep.html" class="menu-item">
+                            <i class="fas fa-file-prescription"></i>
+                            <span>Resep</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="obat.html" class="menu-item">
+                            <i class="fas fa-pills"></i>
+                            <span>Obat</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="laporan.html" class="menu-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Laporan</span>
+                        </a>
+                    </li>
+                    <li class="menu-item-users" style="display: none;">
+                        <a href="pengguna.html" class="menu-item">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Manajemen User</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Rekam Medis Pasien</h1>
+                </div>
+
+                <div class="navbar-right">
+                    <div class="user-menu">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%233498db'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' fill='white' font-size='16'%3ED%3C/text%3E%3C/svg%3E"
+                            alt="User" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Dokter</span>
+                            <span class="user-role">Dokter</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Search Bar -->
+                <div class="action-bar" style="margin-bottom: 20px; display: flex; gap: 10px; align-items: center;">
+                    <div class="search-bar" style="flex: 1;">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Cari nama pasien..." onkeyup="filterRecords()">
+                    </div>
+                    <select id="filterDate" class="form-control" style="width: 200px;" onchange="filterRecords()">
+                        <option value="">Semua Tanggal</option>
+                        <option value="today">Hari Ini</option>
+                        <option value="week">Minggu Ini</option>
+                        <option value="month">Bulan Ini</option>
+                    </select>
+                </div>
+
+                <!-- Medical Records Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Daftar Rekam Medis</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Tanggal</th>
+                                    <th>Nama Pasien</th>
+                                    <th>Keluhan</th>
+                                    <th>Diagnosa</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recordsTableBody">
+                                <!-- Data loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Record Detail Section -->
+                <div id="recordDetail" class="record-detail">
+                    <h3><i class="fas fa-file-medical"></i> Detail Rekam Medis</h3>
+
+                    <div class="patient-info-grid">
+                        <div class="info-item">
+                            <div class="label">Nama Pasien</div>
+                            <div class="value" id="detailPatientName">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">Tanggal Pemeriksaan</div>
+                            <div class="value" id="detailDate">-</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="label">Dokter</div>
+                            <div class="value" id="detailDoctor">-</div>
+                        </div>
+                    </div>
+
+                    <div class="record-section">
+                        <label>Keluhan</label>
+                        <p id="detailComplaint">-</p>
+                    </div>
+
+                    <div class="record-section">
+                        <label>Diagnosa</label>
+                        <p id="detailDiagnosis">-</p>
+                    </div>
+
+                    <div class="record-section">
+                        <label>Tindakan</label>
+                        <p id="detailAction">-</p>
+                    </div>
+
+                    <div class="record-section">
+                        <label>Catatan Tambahan</label>
+                        <p id="detailNotes">-</p>
+                    </div>
+
+                    <button class="btn btn-secondary" onclick="hideDetail()">
+                        <i class="fas fa-times"></i> Tutup
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/common.js?v=6"></script>
+    <script>
+        let allRecords = [];
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const user = checkAuth();
+            if (user && user.role !== 'DOCTOR' && user.role !== 'ADMIN') {
+                alert('Akses Ditolak: Hanya Dokter yang dapat mengakses halaman ini.');
+                window.location.href = 'beranda.html';
+                return;
+            }
+            loadMedicalRecords();
+        });
+
+        async function loadMedicalRecords() {
+            try {
+                const records = await fetchAPI('/rekam-medis');
+                allRecords = records;
+                renderRecords(records);
+            } catch (e) {
+                console.error('Failed to load medical records', e);
+            }
+        }
+
+        function renderRecords(records) {
+            const tbody = document.getElementById('recordsTableBody');
+
+            if (records.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Belum ada rekam medis</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = records.map((r, index) => {
+                const patientName = r.appointment && r.appointment.patient
+                    ? `${r.appointment.patient.firstName} ${r.appointment.patient.lastName}`
+                    : 'Unknown';
+                const date = r.appointment && r.appointment.appointmentDate
+                    ? r.appointment.appointmentDate
+                    : '-';
+
+                return `
+                    <tr>
+                        <td>${index + 1}</td>
+                        <td>${date}</td>
+                        <td>${patientName}</td>
+                        <td>${truncate(r.complaint, 50)}</td>
+                        <td>${truncate(r.diagnosis, 50)}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" onclick="showDetail(${r.id})">
+                                <i class="fas fa-eye"></i> Detail
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function truncate(text, length) {
+            if (!text) return '-';
+            return text.length > length ? text.substring(0, length) + '...' : text;
+        }
+
+        function showDetail(recordId) {
+            const record = allRecords.find(r => r.id === recordId);
+            if (!record) return;
+
+            const patientName = record.appointment && record.appointment.patient
+                ? `${record.appointment.patient.firstName} ${record.appointment.patient.lastName}`
+                : '-';
+            const doctorName = record.appointment && record.appointment.doctor
+                ? `Dr. ${record.appointment.doctor.firstName} ${record.appointment.doctor.lastName}`
+                : '-';
+            const date = record.appointment && record.appointment.appointmentDate
+                ? record.appointment.appointmentDate
+                : '-';
+
+            document.getElementById('detailPatientName').textContent = patientName;
+            document.getElementById('detailDate').textContent = date;
+            document.getElementById('detailDoctor').textContent = doctorName;
+            document.getElementById('detailComplaint').textContent = record.complaint || '-';
+            document.getElementById('detailDiagnosis').textContent = record.diagnosis || '-';
+            document.getElementById('detailAction').textContent = record.action || '-';
+            document.getElementById('detailNotes').textContent = record.notes || '-';
+
+            document.getElementById('recordDetail').style.display = 'block';
+            document.getElementById('recordDetail').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function hideDetail() {
+            document.getElementById('recordDetail').style.display = 'none';
+        }
+
+        function filterRecords() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const dateFilter = document.getElementById('filterDate').value;
+
+            let filtered = allRecords.filter(r => {
+                const patientName = r.appointment && r.appointment.patient
+                    ? `${r.appointment.patient.firstName} ${r.appointment.patient.lastName}`.toLowerCase()
+                    : '';
+                return patientName.includes(searchTerm);
+            });
+
+            if (dateFilter) {
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+
+                filtered = filtered.filter(r => {
+                    if (!r.appointment || !r.appointment.appointmentDate) return false;
+                    const recordDate = new Date(r.appointment.appointmentDate);
+
+                    if (dateFilter === 'today') {
+                        return recordDate.toDateString() === today.toDateString();
+                    } else if (dateFilter === 'week') {
+                        const weekAgo = new Date(today);
+                        weekAgo.setDate(weekAgo.getDate() - 7);
+                        return recordDate >= weekAgo;
+                    } else if (dateFilter === 'month') {
+                        const monthAgo = new Date(today);
+                        monthAgo.setMonth(monthAgo.getMonth() - 1);
+                        return recordDate >= monthAgo;
+                    }
+                    return true;
+                });
+            }
+
+            renderRecords(filtered);
+        }
+    </script>
+</body>
+
+</html>

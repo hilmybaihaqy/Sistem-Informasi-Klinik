@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Antrian Pasien - Clinic Management System</title>
+    <link rel="stylesheet" href="css/style.css?v=5">
+    <link rel="stylesheet" href="css/dashboard.css?v=5">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-mini">
+                    <i class="fas fa-hospital"></i>
+                </div>
+                <span class="clinic-name">Clinic</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="menu-list">
+                    <li>
+                        <a href="beranda.html" class="menu-item">
+                            <i class="fas fa-home"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pasien.html" class="menu-item">
+                            <i class="fas fa-users"></i>
+                            <span>Pasien</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="antrian.html" class="menu-item active">
+                            <i class="fas fa-clipboard-list"></i>
+                            <span>Antrian</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pemeriksaan.html" class="menu-item">
+                            <i class="fas fa-stethoscope"></i>
+                            <span>Pemeriksaan</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="rekam_medis.html" class="menu-item">
+                            <i class="fas fa-notes-medical"></i>
+                            <span>Rekam Medis</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="dokter.html" class="menu-item">
+                            <i class="fas fa-user-md"></i>
+                            <span>Dokter</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="janji_temu.html" class="menu-item">
+                            <i class="fas fa-calendar"></i>
+                            <span>Appointment</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="resep.html" class="menu-item">
+                            <i class="fas fa-file-prescription"></i>
+                            <span>Resep</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="obat.html" class="menu-item">
+                            <i class="fas fa-pills"></i>
+                            <span>Obat</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="laporan.html" class="menu-item">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Laporan</span>
+                        </a>
+                    </li>
+                    <li class="menu-item-users" style="display: none;">
+                        <a href="pengguna.html" class="menu-item">
+                            <i class="fas fa-user-cog"></i>
+                            <span>Manajemen User</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Navigation -->
+            <header class="top-navbar">
+                <div class="navbar-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Antrian Pasien Hari Ini</h1>
+                </div>
+
+                <div class="navbar-right">
+                    <div class="user-menu">
+                        <img src="https://via.placeholder.com/40" alt="User" class="user-avatar">
+                        <div class="user-info">
+                            <span class="user-name" id="userName">Staff</span>
+                            <span class="user-role">Staff</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Action Bar -->
+                <div class="action-bar"
+                    style="margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center;">
+                    <div>
+                        <span id="todayDate" style="font-size: 1.1rem; color: var(--text-secondary);"></span>
+                    </div>
+                    <button class="btn btn-primary" onclick="openAddModal('addQueueModal')">
+                        <i class="fas fa-plus"></i> Tambah ke Antrian
+                    </button>
+                </div>
+
+                <!-- Queue Table -->
+                <div class="table-card">
+                    <div class="table-header">
+                        <h3>Daftar Antrian</h3>
+                    </div>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No. Antrian</th>
+                                    <th>Nama Pasien</th>
+                                    <th>Jam</th>
+                                    <th>Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queueTableBody">
+                                <!-- Data loaded via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add to Queue Modal -->
+    <div id="addQueueModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tambah Pasien ke Antrian</h2>
+                <button class="close-modal" onclick="closeModal('addQueueModal')">&times;</button>
+            </div>
+            <form id="addQueueForm" onsubmit="handleAddToQueue(event)">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label" for="patientId">Pilih Pasien</label>
+                        <select id="patientId" name="patientId" class="form-control" required>
+                            <option value="">-- Pilih Pasien --</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="appointmentTime">Jam</label>
+                        <input type="time" id="appointmentTime" name="appointmentTime" class="form-control" required>
+                    </div>
+                    <hr style="margin: 20px 0;">
+                    <h4 style="margin-bottom: 15px;">Input Tanda Vital</h4>
+                    <div class="form-group">
+                        <label class="form-label" for="bloodPressure">Tekanan Darah (mmHg)</label>
+                        <input type="text" id="bloodPressure" name="bloodPressure" class="form-control"
+                            placeholder="Contoh: 120/80">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="temperature">Suhu Tubuh (°C)</label>
+                        <input type="number" step="0.1" id="temperature" name="temperature" class="form-control"
+                            placeholder="Contoh: 36.5">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="weight">Berat Badan (kg)</label>
+                        <input type="number" step="0.1" id="weight" name="weight" class="form-control"
+                            placeholder="Contoh: 60">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('addQueueModal')">Batal</button>
+                    <button type="submit" class="btn btn-primary">Tambah ke Antrian</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/common.js?v=5"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            checkAuth();
+
+            // Display today's date
+            const today = new Date();
+            document.getElementById('todayDate').textContent =
+                today.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+            loadQueue();
+            loadPatientOptions();
+        });
+
+        async function loadQueue() {
+            try {
+                const appointments = await fetchAPI('/janji-temu/today');
+                const tbody = document.getElementById('queueTableBody');
+
+                if (appointments.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Belum ada antrian hari ini</td></tr>';
+                    return;
+                }
+
+                tbody.innerHTML = appointments.map((a, index) => `
+                    <tr>
+                        <td><strong>${index + 1}</strong></td>
+                        <td>${a.patient ? a.patient.firstName + ' ' + a.patient.lastName : 'Unknown'}</td>
+                        <td>${a.appointmentTime || '-'}</td>
+                        <td><span class="badge badge-${getStatusBadge(a.status)}">${a.status}</span></td>
+                        <td>
+                            ${a.status === 'TERDAFTAR' ? `<button class="btn btn-sm btn-primary" onclick="updateStatus(${a.id}, 'ANTRI')">Masuk Antrian</button>` : ''}
+                            ${a.status === 'ANTRI' ? `<button class="btn btn-sm btn-warning" onclick="viewVitals(${a.id})">Lihat Vital</button>` : ''}
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (e) {
+                console.error('Failed to load queue', e);
+            }
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'TERDAFTAR') return 'info';
+            if (status === 'ANTRI') return 'warning';
+            if (status === 'DIPERIKSA') return 'primary';
+            if (status === 'SELESAI') return 'success';
+            return 'secondary';
+        }
+
+        async function loadPatientOptions() {
+            try {
+                const patients = await fetchAPI('/pasien');
+                const select = document.getElementById('patientId');
+                patients.forEach(p => {
+                    const opt = document.createElement('option');
+                    opt.value = p.id;
+                    opt.textContent = `${p.firstName} ${p.lastName}`;
+                    select.appendChild(opt);
+                });
+            } catch (e) { console.error(e); }
+        }
+
+        // loadDoctorOptions removed - Doctor is assigned during examination
+
+        async function handleAddToQueue(event) {
+            event.preventDefault();
+            const form = event.target;
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+
+            try {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Menyimpan...';
+                submitBtn.disabled = true;
+
+                // 1. Create Appointment with status TERDAFTAR (without doctor)
+                const timeValue = document.getElementById('appointmentTime').value;
+                const appointmentData = {
+                    patient: { id: parseInt(document.getElementById('patientId').value) },
+                    // Doctor will be assigned when doctor starts examination
+                    appointmentDate: new Date().toISOString().split('T')[0],
+                    appointmentTime: timeValue.length === 5 ? timeValue + ':00' : timeValue,
+                    status: 'TERDAFTAR'
+                };
+
+                console.log('[DEBUG] Sending appointment data:', appointmentData);
+
+                const appointment = await fetchAPI('/janji-temu', {
+                    method: 'POST',
+                    body: JSON.stringify(appointmentData)
+                });
+
+                // 2. Create Vital Signs linked to appointment
+                const vitalsData = {
+                    appointment: { id: appointment.id },
+                    bloodPressure: document.getElementById('bloodPressure').value,
+                    temperature: parseFloat(document.getElementById('temperature').value) || null,
+                    weight: parseFloat(document.getElementById('weight').value) || null
+                };
+
+                await fetchAPI('/tanda-vital', {
+                    method: 'POST',
+                    body: JSON.stringify(vitalsData)
+                });
+
+                showAlert('Pasien berhasil ditambahkan ke antrian!', 'success');
+                closeModal('addQueueModal');
+                form.reset();
+                loadQueue();
+            } catch (error) {
+                console.error('Error adding to queue:', error);
+                showAlert('Gagal menambahkan ke antrian', 'error');
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+
+        async function updateStatus(appointmentId, newStatus) {
+            try {
+                // Send only the fields that need to be updated in DTO format
+                const updateData = {
+                    status: newStatus
+                };
+                await fetchAPI(`/janji-temu/${appointmentId}`, {
+                    method: 'PUT',
+                    body: JSON.stringify(updateData)
+                });
+                showAlert('Status berhasil diperbarui', 'success');
+                loadQueue();
+            } catch (e) {
+                console.error('Update status error:', e);
+                showAlert('Gagal memperbarui status', 'error');
+            }
+        }
+
+        async function viewVitals(appointmentId) {
+            try {
+                const vitals = await fetchAPI(`/tanda-vital/appointment/${appointmentId}`);
+                alert(`Tanda Vital:\nTekanan Darah: ${vitals.bloodPressure || '-'}\nSuhu: ${vitals.temperature || '-'}°C\nBerat: ${vitals.weight || '-'} kg`);
+            } catch (e) {
+                showAlert('Data vital tidak ditemukan', 'warning');
+            }
+        }
+    </script>
+</body>
+
+</html>
